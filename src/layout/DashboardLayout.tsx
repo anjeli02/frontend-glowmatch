@@ -5,7 +5,7 @@ export default function DashboardLayout() {
     const logout = useAuthStore((state) => state.logout);
     const navigate = useNavigate();
 
-    const handleLogout = () => {
+    const handleLogout = () => {``
         logout();
         navigate("/login");
     };
@@ -32,6 +32,9 @@ export default function DashboardLayout() {
                     </Link>
                     <Link to="/dashboard/speaker" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
                         Speaker
+                    </Link>
+                    <Link to="/dashboard/user" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
+                        User
                     </Link>
                     <Link to="/dashboard/biodata" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
                         Biodata

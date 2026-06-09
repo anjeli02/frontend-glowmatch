@@ -21,6 +21,9 @@ import SpeakerCreate from "./pages/dashboard/speaker/SpeakerCreate";
 import SpeakerEdit from "./pages/dashboard/speaker/SpeakerEdit";
 import EventEdit from "./pages/dashboard/event/EventEdit";
 import BiodataIndex from "./pages/dashboard/biodata/BiodataIndex";
+import UserCreate from "./pages/dashboard/user/userCreate";
+import UserEdit from "./pages/dashboard/user/userEdit";
+import UserIndex from "./pages/dashboard/user/userIndex";
 
 
 function App() {
@@ -41,7 +44,7 @@ function App() {
           <Route path="/register" element={<RegisterForm />} />
         </Route>
           {/* dashboard */}
-          <Route element={<ProtectedRoute />}>
+          <Route element={<ProtectedRoute />}>````
             <Route path="/dashboard" element={<DashboardLayout/>}>
               <Route path="/dashboard" element={<DashboardIndex/>} />
               <Route path="/dashboard/category" element={<CategoryIndex/>} />
@@ -54,6 +57,9 @@ function App() {
               <Route path="/dashboard/speaker" element={<SpeakerIndex/>} />
               <Route path="/dashboard/speaker/create" element={<SpeakerCreate/>} />
               <Route path="/dashboard/biodata" element={<BiodataIndex/>} />
+              <Route path="/dashboard/user" element={<UserIndex/>} />
+              <Route path="/dashboard/user/create" element={<UserCreate/>} />
+              <Route path="/dashboard/user/edit/:id" element={<UserEdit />} />
             </Route>
           </Route>
 
