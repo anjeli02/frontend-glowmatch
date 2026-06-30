@@ -1,234 +1,158 @@
-import Button from "../component/ui/Button";
-import { Collapse } from "../component/ui/Collapse";
+import { Link } from "react-router-dom";
 import { Card } from "../component/ui/Card";
+import { Collapse } from "../component/ui/Collapse";
+import { useAdminStore } from "../store/useAdminStore";
 
-function App() {
+const STEPS = [
+  ["📝", "1. Isi Profil Kulit", "Pilih jenis kulit, keluhan, dan budget kamu."],
+  ["⚖️", "2. Atur Prioritas", "Tentukan bobot: harga, efektivitas, rating, bahan alami, kemudahan."],
+  ["🏆", "3. Dapatkan Ranking", "Sistem menormalisasi nilai tiap produk, mengalikan bobot, dan menampilkan skincare dengan skor tertinggi."],
+];
 
-  const collapseItems = [
-    {
-      title: "Apa itu INVOFEST?",
-      description:
-        "INVOFEST (Informatics Vocational Festival) adalah festival tahunan yang diakan oleh program studi sarjana terapan teknik informatika Universitas Harkat Negeri, yang bertujuan untuk menginspirasi dan memberdayakan generasi muda Indonesia dalam menghadapi era digital.",
-    },
-    {
-      title: "Kapan dan di mana INVOFEST akan diselenggarakan?",
-      description:
-        "INVOFEST diselenggarakan mulai tanggal 21 Oktober 2025 sampai dengan tanggal 27 November 2025. Untuk acara workshop, seminar, talkshow diadakan secara Offline di kampus 1 Universitas Harkat Negeri dan kompetisi diadakan secara Online.",
-    },
-    {
-      title: "Bagaimana cara mendaftar event?",
-      description:
-        "Buka https://www.invofest-harkatnegeri.com lalu pergi ke halaman event yang anda ingin ikuti atau scroll kebagian bawah halaman beranda dengan klik mendaftar pada salah satu eventnya, jika sudah maka diarahkan ke halaman detail event dan klik tombol 'Registrasi' maka akan diarahkan ke google form pengisian pendaftaran event yang diikuti.",
-    },
-  ];
+const FAQ = [
+  {
+    title: "Apa itu GlowMatch?",
+    description:
+      "GlowMatch adalah SaaS rekomendasi skincare yang menggunakan Sistem Pendukung Keputusan (SPK) metode SAW (Simple Additive Weighting) untuk membantu kamu menemukan produk yang paling cocok dengan kondisi kulitmu.",
+  },
+  {
+    title: "Bagaimana sistem menghitung rekomendasi?",
+    description:
+      "Setiap produk dinilai pada 5 kriteria: harga, efektivitas, rating, kandungan bahan alami, dan kemudahan pemakaian. Nilai tersebut dinormalisasi (benefit dibagi nilai terbesar, cost dibagi nilai terkecil), lalu dikalikan bobot yang kamu tentukan sendiri.",
+  },
+  {
+    title: "Apakah hasilnya bisa berubah?",
+    description:
+      "Bisa. Jika kamu lebih mementingkan harga murah, produk yang lebih terjangkau akan naik ranking. Jika kamu mementingkan efektivitas, produk dengan skor efektivitas tertinggi akan naik.",
+  },
+];
 
-  const cardItems = [
-    {
-      title: "IT Seminar",
-      description:
-        "Seminar nasional ini membahas “Human-AI Integration: Merancang Arsitektur Kolaboratif, Bukan Kompetitif” untuk mengembangkan potensi diri dan pengetahuan teknologi lebih dalam lagi.",
-    },
-    {
-      title: "IT Talkshow",
-      description:
-        "Talkshow “Humanizing Technology: Kolaborasi Manusia dan AI di Masa Depan” membahas peran manusia dalam memanfaatkan AI untuk solusi berkelanjutan dan peningkatan teknologi.",
-    },
-    {
-      title: "IT Competition",
-      description:
-        "Kompetisi “From Creation to Innovation” mengajak generasi muda untuk mengembangkan inovasi dan kreativitas guna membentuk kelompok yang memiliki potensi luar biasa, yang mampu mewujudkan masa depan yang berkelanjutan.",
-    },
-    {
-      title: "IT Workshop",
-      description:
-        "Workshop 'AI for a Sustainable Future: The Role of Z Generation in the Digital Era' membekali Gen Z dengan keterampilan praktis AI untuk menciptakan solusi berkelanjutan.",
-    },
-  ];
+export default function Beranda() {
+  const { products } = useAdminStore();
+  const brands = [...new Set(products.map((p) => p.brand))];
 
   return (
-    <>
-      <div className="max-w-7xl mx-auto px-8 md:px-10">
-        <section
-          id="hero"
-          className="py-10 flex gap-10 justify-between items-center "
-        >
-          <div className="w-2/3 flex flex-col gap-6">
-            <img
-              src="https://www.invofest-harkatnegeri.com/assets/text-image.png"
-              alt=""
-              className="w-96"
-            />
-            <p>
-              Invofest (Informatics Vocational Festival) adalah festival tahunan
-              yang bertujuan untuk menginspirasi dan memberdayakan generasi muda
-              Indonesia dalam menghadapi era digital. Dengan mengusung tema
-              “Beyond Limits, Beyond Intelligence: Innovate for a Smarter
-              Tomorrow ”.
+    <div>
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div className="absolute -top-20 -right-20 w-96 h-96 bg-brand-100 rounded-full blur-3xl opacity-60" />
+        <div className="absolute top-40 -left-24 w-72 h-72 bg-peach-100 rounded-full blur-3xl opacity-70" />
+        <div className="max-w-7xl mx-auto px-6 pt-16 pb-20 grid lg:grid-cols-2 gap-12 items-center relative">
+          <div>
+            <span className="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-5">
+              ✨ Didukung Metode SPK — SAW
+            </span>
+            <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight text-stone-800 mb-5">
+              Temukan Skincare yang <span className="text-brand-500">Benar-Benar Cocok</span> untuk Kulitmu
+            </h1>
+            <p className="text-stone-500 text-lg mb-8 max-w-md">
+              GlowMatch menghitung skor setiap produk berdasarkan harga, efektivitas, rating, kandungan
+              alami, dan kemudahan pakai — sesuai prioritasmu sendiri.
             </p>
-
-            <div className="flex gap-3">
-              <Button tittle="Info Selengkapnya" variant="primary" />
-              <Button tittle="Hubungi Panitia" variant="outline" />
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/konsultasi"
+                className="bg-brand-500 hover:bg-brand-600 text-white font-semibold px-7 py-3.5 rounded-full shadow-[0_10px_30px_-10px_rgba(240,77,110,0.35)] transition"
+              >
+                Mulai Konsultasi Gratis →
+              </Link>
+              <Link
+                to="/katalog"
+                className="bg-white border border-stone-200 hover:border-brand-300 text-stone-700 font-semibold px-7 py-3.5 rounded-full transition"
+              >
+                Lihat Katalog
+              </Link>
+            </div>
+            <div className="flex gap-8 mt-10 text-sm">
+              <div>
+                <p className="font-display font-bold text-2xl text-stone-800">{brands.length} Brand</p>
+                <p className="text-stone-400">Mitra terdaftar</p>
+              </div>
+              <div>
+                <p className="font-display font-bold text-2xl text-stone-800">{products.length}+ Produk</p>
+                <p className="text-stone-400">Siap dianalisis</p>
+              </div>
+              <div>
+                <p className="font-display font-bold text-2xl text-stone-800">5 Kriteria</p>
+                <p className="text-stone-400">Penilaian SAW</p>
+              </div>
             </div>
           </div>
-          <div className="w-1/3">
-            <img
-              src="https://www.invofest-harkatnegeri.com/assets/Maskot-Hero.png"
-              alt=""
-            />
+          <div className="relative">
+            <div className="bg-linear-to-br from-brand-100 to-peach-100 rounded-[2.5rem] p-10 flex items-center justify-center">
+              <div className="text-[10rem] leading-none">🧴</div>
+            </div>
+            <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-[0_10px_30px_-10px_rgba(240,77,110,0.25)] p-4 flex items-center gap-3 border border-rose-50">
+              <div className="w-10 h-10 bg-brand-500 rounded-full flex items-center justify-center text-white text-lg">🏆</div>
+              <div>
+                <p className="text-xs text-stone-400">Skor SAW Tertinggi</p>
+                <p className="font-display font-bold text-stone-800">0.91 — Cocok untukmu</p>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section
-          id="cards"
-          className="py-24 grid grid-cols-1 md:grid-cols-4 gap-10 px-3"
-        >
-          <h1 className="text-5xl font-bold text-red-900 col-span-full">
-            Tentang Invofest
-          </h1>
-          <h3 className="text-lg text-gray-700 col-span-full">
-            Invofest 2025, yang diselenggarakan oleh sarjana terapan Teknik Informatika Universitas Harkat Negeri, 
-            adalah festival tahunan yang bertujuan untuk menginspirasi dan memberdayakan generasi muda Indonesia dalam 
-            menghadapi era digital. Dengan mengusung tema “Beyond Limits, Beyond Intelligence: Innovate for a Smarter Tomorrow ”. 
-            Invofest 2025 menghadirkan berbagai kegiatan menarik seperti kompetisi IT, workshop IT, dan seminar nasional & talkshow 
-            dengan para ahli teknologi.
-          </h3>
-          {cardItems.map((item, index) => (
-            <Card key={index} className="w-full">
-              <h3 className="text-2xl text-red-900 mb-4">{item.title}</h3>
-              <p>{item.description}</p>
-              <Button
-                tittle="Info Selengkapnya"
-                variant="primary"
-                className="mt-4"
-              />
+      {/* HOW IT WORKS */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-center text-stone-800 mb-2">
+          Bagaimana Cara Kerjanya?
+        </h2>
+        <p className="text-center text-stone-500 mb-12">
+          Tiga langkah sederhana berbasis perhitungan SAW (Simple Additive Weighting)
+        </p>
+        <div className="grid md:grid-cols-3 gap-6">
+          {STEPS.map(([icon, t, d]) => (
+            <Card key={t}>
+              <div className="w-12 h-12 bg-brand-50 rounded-2xl flex items-center justify-center text-2xl mb-4">{icon}</div>
+              <h3 className="font-display font-semibold text-stone-800 mb-1.5">{t}</h3>
+              <p className="text-sm text-stone-500">{d}</p>
             </Card>
           ))}
-        </section>
+        </div>
+      </section>
 
-        <section
-          id="hero"
-          className="py-10 flex gap-10 justify-between items-center "
-        >
-          <div className="w-2/3 flex flex-col gap-6">
-            <h1 className="text-red-900 text-5xl font-bold">IT Seminar</h1>
-            
-            <p>
-              Seminar Nasional Teknologi Informasi ini mengangkat tema "Human-AI Integration: Merancang Arsitektur Kolaboratif, 
-              Bukan Kompetitif.”Kami bertujuan untuk menggeser fokus dari ketakutan akan kompetisi menjadi eksplorasi peluang kolaborasi. 
-              Seminar ini akan mengupas tuntas bagaimana kita dapat merancang sistem, etika, dan lingkungan kerja di mana AI berfungsi sebagai mitra 
-              yang memperkuat kecerdasan, kreativitas, dan produktivitas manusia—bukan sebagai pengganti.
-            </p>
-
-            <div className="flex gap-3">
-              <Button tittle="DAFTAR IT SEMINAR" variant="primary" />
-            </div>
+      {/* BRANDS */}
+      <section className="bg-brand-50/60 py-14">
+        <div className="max-w-7xl mx-auto px-6">
+          <p className="text-center text-stone-500 text-sm mb-6 uppercase tracking-wide">
+            Brand yang dianalisis sistem kami
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            {brands.map((b) => (
+              <span key={b} className="bg-white px-5 py-2.5 rounded-full text-sm font-semibold text-stone-700 shadow-sm">
+                {b}
+              </span>
+            ))}
           </div>
-          <div className="w-1/3">
-            <img
-              src="https://www.invofest-harkatnegeri.com/assets/Maskot-Seminar.png"
-              alt=""
-            />
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <section
-          id="hero"
-          className="py-10 flex gap-10 justify-between items-center "
-        >
-          <div className="w-1/3">
-            <img
-              src="https://www.invofest-harkatnegeri.com/assets/Maskot-Talkshow.png"
-              alt=""
-            />
-          </div>
-          <div className="w-2/3 flex flex-col gap-6">
-            <h1 className="text-red-900 text-5xl font-bold">IT Talkshow</h1>
-            
-            <p>
-              Talkshow berskala nasional: “Humanizing Technology: Kolaborasi Manusia dan AI di Masa Depan.” 
-              Acara ini dirancang bukan untuk membahas teknologi sebagai entitas yang dingin dan terpisah, 
-              melainkan untuk menggali bagaimana kita dapat menanamkan nilai-nilai kemanusiaan—seperti empati, 
-              etika, dan kreativitas—ke dalam inti pengembangan AI. Kami akan mengupas tuntas visi masa depan 
-              di mana AI tidak menjadi pesaing, tetapi menjadi mitra kolaboratif yang memperkuat potensi unik manusia. 
-              Talkshow ini bertujuan untuk menginspirasi generasi muda dan para penggiat teknologi untuk tidak hanya menjadi pengguna, 
-              tetapi juga menjadi arsitek masa depan digital yang lebih manusiawi. Mari bergabung untuk meningkatkan pengetahuan, 
-              mengembangkan potensi diri, dan menjadi bagian dari dialog penting dalam membentuk era kolaborasi manusia dan AI.
-            </p>
-
-            <div className="flex gap-3">
-              <Button tittle="DAFTAR IT TALKSHOW" variant="primary" />
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="hero"
-          className="py-10 flex gap-10 justify-between items-center "
-        >
-          <div className="w-2/3 flex flex-col gap-6">
-            <h1 className="text-red-900 text-5xl font-bold">IT Workshop</h1>
-            
-            <p>
-              Workshop "AI for a Sustainable Future: The Role of Z Generation in the Digital Era” ini menjembatani antara potensi 
-              Generasi Z dan kekuatan AI untuk menciptakan masa depan yang berkelanjutan. Peserta akan dibekali wawasan dan alat 
-              untuk mentransformasi ide-ide inovatif menjadi solusi lingkungan yang nyata dan terukur di era digital.
-            </p>
-
-            <div className="flex gap-3">
-              <Button tittle="DAFTAR IT WORKSHOP" variant="primary" />
-            </div>
-          </div>
-          <div className="w-1/3">
-            <img
-              src="https://www.invofest-harkatnegeri.com/assets/Maskot-Workshop.png"
-              alt=""
-            />
-          </div>
-        </section>
-
-        <section
-          id="hero"
-          className="py-10 flex gap-10 justify-between items-center "
-        >
-          <div className="w-1/3">
-            <img
-              src="https://www.invofest-harkatnegeri.com/assets/Maskot-Lomba.png"
-              alt=""
-            />
-          </div>
-          <div className="w-2/3 flex flex-col gap-6">
-            <h1 className="text-red-900 text-5xl font-bold">IT Competition</h1>
-            
-            <p>
-             "From Creation to Innovation" adalah sebuah kompetisi IT yang dirancang untuk menjembatani jurang antara ide kreatif dan inovasi nyata. 
-             Ajang ini menantang para talenta digital untuk tidak hanya menciptakan sesuatu yang baru, tetapi juga mengembangkannya menjadi solusi 
-             yang berdampak, berkelanjutan, dan bernilai guna tinggi.
-            </p>
-
-            <div className="flex gap-3">
-              <Button tittle="DAFTAR IT COMPETITION" variant="primary" />
-            </div>
-          </div>
-        </section>
-
-        <section id="collapse" className="py-24 flex flex-col gap-2 px-3">
-          <h1 className="text-4xl font-bold text-gray-700 text-center mb-8 col-span-full">
-            Punya Pertanyaan? Lihat Disini
-          </h1>
-          {collapseItems.map((item, index) => (
-            <Collapse
-              key={index}
-              title={item.title}
-              description={item.description}
-            />
+      {/* FAQ */}
+      <section className="max-w-4xl mx-auto px-6 py-16">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-center text-stone-800 mb-10">
+          Pertanyaan yang Sering Diajukan
+        </h2>
+        <div className="space-y-4">
+          {FAQ.map((f) => (
+            <Collapse key={f.title} title={f.title} description={f.description} />
           ))}
-        </section>
+        </div>
+      </section>
 
-        
-      </div>
-    </>
+      {/* CTA */}
+      <section className="max-w-4xl mx-auto px-6 py-20 text-center">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-stone-800 mb-3">
+          Siap menemukan skincare yang tepat?
+        </h2>
+        <p className="text-stone-500 mb-8">Konsultasi hanya butuh waktu kurang dari 2 menit.</p>
+        <Link
+          to="/konsultasi"
+          className="inline-block bg-brand-500 hover:bg-brand-600 text-white font-semibold px-8 py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(240,77,110,0.35)] transition"
+        >
+          Mulai Konsultasi Sekarang
+        </Link>
+      </section>
+    </div>
   );
 }
-
-export default App;

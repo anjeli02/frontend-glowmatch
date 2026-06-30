@@ -10,25 +10,23 @@ export const Collapse: React.FC<CollapseProps> = ({ title, description }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="bg-white rounded-xl border-2 border-pink-100 shadow-lg shadow-pink-100 border-r-8 border-r-red-900 overflow-hidden transition-all">
+    <div className="bg-white rounded-2xl border border-rose-100 shadow-sm overflow-hidden transition-all">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="cursor-pointer w-full px-6 py-8 flex items-center gap-6 text-left"
+        className="cursor-pointer w-full px-6 py-5 flex items-center gap-4 text-left"
       >
-        <div className="p-2 bg-gray-100">
+        <div className="p-2 bg-brand-50 rounded-full shrink-0">
           <ChevronDown
-            size={20}
-            className={`text-gray-600 transition-transform ${
-              isOpen ? "rotate-180" : ""
-            }`}
+            size={18}
+            className={`text-brand-500 transition-transform ${isOpen ? "rotate-180" : ""}`}
           />
         </div>
-        <span className="text-lg font-semibold text-gray-800">{title}</span>
+        <span className="font-semibold text-stone-800">{title}</span>
       </button>
 
       {isOpen && (
-        <div className="px-4 py-3 bg-gray-50 border-t border-gray-200">
-          <p className="text-gray-700">{description}</p>
+        <div className="px-6 pb-5 pt-1">
+          <p className="text-stone-500 text-sm leading-relaxed">{description}</p>
         </div>
       )}
     </div>

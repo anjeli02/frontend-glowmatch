@@ -1,17 +1,18 @@
-// components/atoms/Card.tsx
 import type { ReactNode } from "react";
 
 interface CardProps {
-  children: ReactNode; // ReactNode memungkinkan isi berupa teks, HTML, atau komponen lain
-  className?: string; // Untuk kustomisasi tambahan lewat Tailwind
+  children: ReactNode;
+  className?: string;
 }
 
 export const Card = ({ children, className = "" }: CardProps) => {
   return (
     <div
-      className={`cursor-pointer bg-white shadow-md rounded overflow-hidden border border-gray-300 border-r-6 border-r-red-900 p-6 ${className}`}
+      className={`bg-white shadow-sm hover:shadow-[0_10px_30px_-10px_rgba(240,77,110,0.25)] rounded-3xl overflow-hidden border border-rose-50 p-6 transition-all ${className}`}
     >
       {children}
     </div>
   );
 };
+
+export default Card;

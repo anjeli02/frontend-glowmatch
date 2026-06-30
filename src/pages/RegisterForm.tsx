@@ -1,107 +1,54 @@
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Link, useNavigate } from "react-router-dom";
 import InputText from "../component/ui/InputText";
 import InputPassword from "../component/ui/InputPasword";
-
-import { zodResolver } from "@hookform/resolvers/zod";
-import {z} from "zod";
 import Button from "../component/ui/Button";
-import TextArea from "../component/ui/TextArea";
-import SelectInput from "../component/ui/SelectInput";
-import { useState } from "react";
-import { Link } from "react-router-dom";
-
-type FormData = {
-    nama: string;
-    email: string;
-    password: string;
-    kategori: string;
-    bio: string;
-};
+import { useAuthStore } from "../store/useAuthStore";
 
 const schema = z.object({
-    nama: z.string().min(1, "Nama harus diisi"),
-    email: z.string().email("Format email tidak valid"),
-    password: z.string().min(8, "Password minimal 8 karakter"),
-    kategori: z.string().min(1, "Pilih salah satu"),
-    bio: z.string().min(1, "Bio harus diisi"),
+  name: z.string().min(2, "Nama minimal 2 karakter"),
+  email: z.string().email("Email tidak valid"),
+  password: z.string().min(4, "Password minimal 4 karakter"),
 });
 
+type FormValues = z.infer<typeof schema>;
+
 export default function RegisterForm() {
-    const {register, handleSubmit, formState: {errors}} = useForm<FormData>({
-        resolver: zodResolver(schema),
+  const navigate = useNavigate();
+  const login = useAuthStore((s) => s.login);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+
+  const onSubmit = async (data: FormValues) => {
+    await new Promise((r) => setTimeout(r, 400));
+    login({
+      user: { id: "u-new", name: data.name, email: data.email, role: "tenant_admin" },
+      token: "demo-token",
     });
+    navigate("/dashboard");
+  };
 
-    const [loading, setLoading] = useState(false);
+  return (
+    <div className="max-w-md mx-auto py-10">
+      <div className="text-3xl mb-3 text-center">🌸</div>
+      <h1 className="font-display text-2xl font-bold text-stone-800 text-center mb-1">Daftar Tenant Admin</h1>
+      <p className="text-sm text-stone-500 text-center mb-7">Buat akun untuk mengelola brand skincare-mu di GlowMatch.</p>
 
-    const onSubmit = async (data: FormData) => {
-        setLoading(true);
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        console.log(data);
-        setLoading(false);
-    };
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-1">
+        <InputText label="Nama" nama="name" register={register} error={errors.name?.message} />
+        <InputText label="Email" nama="email" register={register} error={errors.email?.message} />
+        <InputPassword label="Password" nama="password" register={register} error={errors.password?.message} />
+        <Button tittle="Buat Akun" type="submit" isLoading={isSubmitting} className="w-full mt-4" />
+      </form>
 
-    return (
-        <div>
-            <h1 className="text-2xl font-bold text-center">
-                    Registrasi Event
-            </h1>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                {/* Nama */}
-                <InputText 
-                label="Nama" 
-                nama="nama" 
-                register={register} 
-                error={errors.nama?.message} />
-
-                {/* Email */}
-                <InputText 
-                label="Email" 
-                nama="email" 
-                register={register} 
-                error={errors.email?.message} />
-
-                {/* Password */}
-                <InputPassword 
-                label="Password" 
-                nama="password" 
-                register={register} 
-                error={errors.password?.message} />
-
-                {/* Kategori */}
-                <SelectInput
-                label="Kategori Event"
-                nama="kategori"
-                register={register}
-                error={errors.kategori?.message}
-                options={[
-                    { value: "IT Workshop", label: "IT Workshop" },
-                    { value: "IT Seminar", label: "IT Seminar" },
-                    { value: "IT Talkshow", label: "IT Talkshow" },
-                    { value: "IT Competition", label: "IT Competition" }
-                ]}
-                />
-
-                {/* Bio */}
-                <TextArea
-                label="Bio"
-                nama="bio"
-                register={register}
-                error={errors.bio?.message}
-                placeholder="Tentang Anda..."
-                />
-
-                <Button 
-                tittle={loading ? "Loading..." : "Daftar"}
-                variant="primary" 
-                type="submit"/>
-            </form>
-
-            <p className="mt-4 text-sm">
-                Sudah punya akun?
-                <Link to="/login"> Login di sini</Link>
-            </p>
-
-        </div>
-    );
+      <p className="text-sm text-stone-500 text-center mt-6">
+        Sudah punya akun? <Link to="/login" className="text-brand-600 font-semibold">Masuk</Link>
+      </p>
+    </div>
+  );
 }
-

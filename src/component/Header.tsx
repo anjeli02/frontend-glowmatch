@@ -1,47 +1,48 @@
-import { Home, Trophy, Laptop, Mic, Tv, CircleUser } from "lucide-react"; 
 import { NavLink } from "react-router-dom";
 
- 
-export const Header: React.FC = () => { 
+const menuItems = [
+  { label: "Beranda", href: "/" },
+  { label: "Konsultasi", href: "/konsultasi" },
+  { label: "Katalog", href: "/katalog" },
+];
 
- 
- const menuItems = [ 
-   { label: "Beranda", href: "/", icon: <Home size={18} /> }, 
-   { label: "Competition", href: "/competition", icon: <Trophy size={18} /> }, 
-   { label: "Seminar", href: "/seminar", icon: <Tv size={18} /> }, 
-   { label: "Workshop", href: "/workshop", icon: <Laptop size={18} /> }, 
-   { label: "Talkshow", href: "/talkshow", icon: <Mic size={18} /> },
-   { label: "", href: "/login", icon: <CircleUser size={22} /> },
- ]; 
- 
-const activeStyle = "text-red-900"; 
-const defaultStyle = "text-slate-600 hover:text-red-900"; 
+const activeStyle = "text-brand-600 font-semibold";
+const defaultStyle = "text-stone-600 hover:text-brand-500";
 
- return ( 
-   <header className="sticky top-0 z-50 bg-white shadow-sm px-6 py-2"> 
-     <div className="max-w-7xl mx-auto flex justify-between items-center gap-4"> 
-       <div className="logo"> 
-         <img 
-           src="https://www.invofest-harkatnegeri.com/assets/nav-logo.png" 
-           alt="logo" 
-           className="h-16" 
-         /> 
-       </div> 
-       <div className="nav flex gap-2"> 
-         {menuItems.map((item) => ( 
-           <NavLink to={item.href} className={({isActive}) => 
-            `flex items-center gap-2 px-4 py-2 font-medium transition-all 
-duration-200 ${ 
-        isActive ? activeStyle : defaultStyle 
-        }`}>
-            {item.icon && <span className="w-5 h-5">{item.icon}</span>}
-            <span>{item.label}</span>
-            </NavLink>   
-         ))} 
-       </div> 
-     </div> 
-   </header> 
- ); 
-}; 
- 
-export default Header; 
+export const Header: React.FC = () => {
+  return (
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-rose-100">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
+        <NavLink to="/" className="flex items-center gap-2 shrink-0">
+          <span className="text-2xl">🌸</span>
+          <span className="font-display font-bold text-xl text-brand-600">GlowMatch</span>
+        </NavLink>
+
+        <nav className="hidden md:flex items-center gap-8 text-sm">
+          {menuItems.map((item) => (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              end={item.href === "/"}
+              className={({ isActive }) => `transition-all duration-200 ${isActive ? activeStyle : defaultStyle}`}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          <NavLink to="/login" className={({ isActive }) => `transition-all duration-200 ${isActive ? activeStyle : defaultStyle}`}>
+            Admin
+          </NavLink>
+        </nav>
+
+        <NavLink
+          to="/konsultasi"
+          className="bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-[0_10px_30px_-10px_rgba(240,77,110,0.35)] transition"
+        >
+          Mulai Konsultasi
+        </NavLink>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

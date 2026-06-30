@@ -1,58 +1,64 @@
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
+
+const menu = [
+    { to: "/dashboard", label: "Ringkasan" },
+    { to: "/dashboard/produk", label: "Produk Skincare" },
+    { to: "/dashboard/kriteria", label: "Kriteria SAW" },
+    { to: "/dashboard/riwayat", label: "Riwayat Konsultasi" },
+];
 
 export default function DashboardLayout() {
     const logout = useAuthStore((state) => state.logout);
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const handleLogout = () => {``
+    const handleLogout = () => {
         logout();
         navigate("/login");
     };
+
     return (
-        <div className="flex h-screen w-full overflow-hidden bg-gray-50">
-            {/* kiri */}
-            <div className="w-64 bg-slate-800 h-screen p-4 flex flex-col justify-between shrink-0">
-                {/* nama aplikasi */}
-                <div  className="border-b-4 border-gray-100 text-center p-2">
-                    <h2 className="text-white text-2xl font-bold">Invofest Dashboard</h2>
-                </div>
-
-                {/* menu */}
-                <div className="flex flex-col gap-2">
-                    
-                    <Link to="/dashboard" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
-                        Dashboard
-                    </Link>
-                    <Link to="/dashboard/category" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
-                        Category
-                    </Link>
-                    <Link to="/dashboard/event" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
-                        Event
-                    </Link>
-                    <Link to="/dashboard/speaker" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
-                        Speaker
-                    </Link>
-                    <Link to="/dashboard/user" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
-                        User
-                    </Link>
-                    <Link to="/dashboard/biodata" className="text-white p-4 font-bold hover:bg-blue-900 rounded-sm">
-                        Biodata
-                    </Link>
-                </div>
-
-                {/* untuk button logout nanti taruh disini */}
+        <div className="flex h-screen w-full overflow-hidden bg-[#fffaf9]">
+            {/* sidebar */}
+            <div className="w-64 bg-white border-r border-rose-100 h-screen p-5 flex flex-col justify-between shrink-0">
                 <div>
-                    <button 
-                        onClick={handleLogout}
-                        className="bg-gray-200 p-2 text-gray-700 font-bold w-full hover:bg-blue-900 hover:text-white rounded-sm" type="button">
-                        Logout
-                    </button>
+                    <div className="flex items-center gap-2 px-2 pb-6 mb-2 border-b border-rose-100">
+                        <span className="text-2xl">🌸</span>
+                        <span className="font-display font-bold text-brand-600">GlowMatch</span>
+                    </div>
+
+                    <nav className="flex flex-col gap-1">
+                        {menu.map((item) => {
+                            const active = location.pathname === item.to;
+                            return (
+                                <Link
+                                    key={item.to}
+                                    to={item.to}
+                                    className={`px-4 py-2.5 rounded-xl font-medium text-sm transition ${
+                                        active
+                                            ? "bg-brand-50 text-brand-600 font-semibold"
+                                            : "text-stone-600 hover:bg-rose-50"
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
+                    </nav>
                 </div>
+
+                <button
+                    onClick={handleLogout}
+                    type="button"
+                    className="bg-stone-100 hover:bg-rose-100 text-stone-600 font-semibold w-full py-2.5 rounded-xl text-sm transition"
+                >
+                    Keluar
+                </button>
             </div>
 
-            {/* kanan */}
-            <div className="flex-1 h-full overflow-y-auto p-6">
+            {/* content */}
+            <div className="flex-1 h-full overflow-y-auto p-8">
                 <Outlet />
             </div>
         </div>
